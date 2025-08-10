@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Student Registry{% endblock %}
+
+{% block content %}
+<main class="min-h-screen flex items-center justify-center animate-gradient py-12 px-4 sm:px-6 lg:px-8 overflow-auto">
+    <div class="max-w-md w-full p-8 glass-effect rounded-xl shadow-2xl gradient-border animate__animated animate__fadeIn relative z-10">
+        <div class="mb-8 floating">
+            <h2 class="text-center text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-theme-orange to-orange-500 mb-2">
+                Register New Member
+            </h2>
+            <p class="text-center text-sm text-gray-300">
+                Join the Junior Philippine Computer Society
+            </p>
+        </div>
+        <form id="registerForm">
+            <div class="space-y-4">
+                <div>
+                    <label for="lastName" class="block text-sm font-medium text-gray-300 mb-1">Last Name</label>
+                    <input id="lastName" name="last_name" type="text" required 
+                        class="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-600 placeholder-gray-400 text-white bg-gray-700/50 focus:outline-none focus:ring-theme-orange focus:border-theme-orange focus:z-10 sm:text-sm transition-all duration-300 input-glow" 
+                        placeholder="Enter your last name">
+                </div>
+                <div>
+                    <label for="firstName" class="block text-sm font-medium text-gray-300 mb-1">First Name</label>
+                    <input id="firstName" name="first_name" type="text" required 
+                        class="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-600 placeholder-gray-400 text-white bg-gray-700/50 focus:outline-none focus:ring-theme-orange focus:border-theme-orange focus:z-10 sm:text-sm transition-all duration-300 input-glow" 
+                        placeholder="Enter your first name">
+                </div>
+                <div>
+                    <label for="middleInitial" class="block text-sm font-medium text-gray-300 mb-1">Middle Initial</label>
+                    <input id="middleInitial" name="middle_initial" type="text" maxlength="1"
+                        class="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-600 placeholder-gray-400 text-white bg-gray-700/50 focus:outline-none focus:ring-theme-orange focus:border-theme-orange focus:z-10 sm:text-sm transition-all duration-300 input-glow" 
+                        placeholder="M.I. (optional)">
+                </div>
+                <div>
+                    <label for="course" class="block text-sm font-medium text-gray-300 mb-1">Course</label>
+                    <input id="course" name="course" type="text" required value="BSIT" readonly
+                        class="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-600 text-gray-400 bg-gray-900/80 focus:outline-none focus:ring-theme-orange focus:border-theme-orange focus:z-10 sm:text-sm cursor-not-allowed" 
+                        placeholder="Course">
+                </div>
+                <div>
+                    <label for="year" class="block text-sm font-medium text-gray-300 mb-1">Year Level</label>
+                    <select id="year" name="year" required 
+                        class="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-600 text-white bg-gray-700/50 focus:outline-none focus:ring-theme-orange focus:border-theme-orange focus:z-10 sm:text-sm transition-all duration-300 input-glow">
+                        <option value="" class="bg-gray-700">Select Year Level</option>
+                        <option value="1" class="bg-gray-700">1st Year</option>
+                        <option value="2" class="bg-gray-700">2nd Year</option>
+                        <option value="3" class="bg-gray-700">3rd Year</option>
+                        <option value="4" class="bg-gray-700">4th Year</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="gender" class="block text-sm font-medium text-gray-300 mb-1">Gender</label>
+                    <select id="gender" name="gender" required 
+                        class="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-600 text-white bg-gray-700/50 focus:outline-none focus:ring-theme-orange focus:border-theme-orange focus:z-10 sm:text-sm transition-all duration-300 input-glow">
+                        <option value="" class="bg-gray-700">Select Gender</option>
+                        <option value="Male" class="bg-gray-700">Male</option>
+                        <option value="Female" class="bg-gray-700">Female</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Email Address</label>
+                    <input id="email" name="email" type="email" required 
+                        class="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-600 placeholder-gray-400 text-white bg-gray-700/50 focus:outline-none focus:ring-theme-orange focus:border-theme-orange focus:z-10 sm:text-sm transition-all duration-300 input-glow" 
+                        placeholder="Enter your email">
+                </div>
+
+                <div>
+                    <label for="studentNumber" class="block text-sm font-medium text-gray-300 mb-1">Student Number <span class="text-gray-400">(optional)</span></label>
+                    <input id="studentNumber" name="student_number" type="text" pattern="\d{9}" maxlength="9"
+                        class="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-600 placeholder-gray-400 text-white bg-gray-700/50 focus:outline-none focus:ring-theme-orange focus:border-theme-orange focus:z-10 sm:text-sm transition-all duration-300 input-glow" 
+                        placeholder="Enter your 9-digit student number if you have one">
+                </div>
+
+                <div class="pt-4 space-y-4">
+                    <button type="submit" 
+                        class="w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-gradient-to-r from-theme-orange to-orange-500 hover:from-orange-500 hover:to-theme-orange focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-theme-orange transition-all duration-300 shadow-lg hover:shadow-orange-500/20">
+                        Register
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</main>
+
+<!-- Success Modal -->
+<div id="successModal" class="modal">
+    <div class="modal-content p-8 glass-effect rounded-xl shadow-2xl gradient-border animate__animated animate__fadeIn">
+        <div class="text-center space-y-4">
+            <div class="text-5xl mb-4">🎉</div>
+            <h2 class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-theme-orange to-orange-500">
+                Welcome to JPCS!
+            </h2>
+            <div id="studentInfo" class="text-gray-300 space-y-2"></div>
+            <button onclick="closeSuccessModal()" 
+                class="mt-6 w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-gradient-to-r from-theme-orange to-orange-500 hover:from-orange-500 hover:to-theme-orange focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-theme-orange transition-all duration-300 shadow-lg hover:shadow-orange-500/20">
+                Done
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const form = document.getElementById('registerForm');
+    const successModal = document.getElementById('successModal');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = Object.fromEntries(new FormData(form));
+        formData.year = parseInt(formData.year);
+        
+        try {
+            const response = await fetch('/api/students/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken'),
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                // Show success modal with student information
+                document.getElementById('studentInfo').innerHTML = `
+                    <p class="text-lg mb-4">Registration successful!</p>
+                    <div class="bg-gray-800/50 p-4 rounded-lg">
+                        <p class="text-sm mb-2"><strong>Student Number:</strong> ${result.student_number}</p>
+                        <p class="text-sm mb-2"><strong>Name:</strong> ${formData.first_name} ${formData.last_name}</p>
+                        <p class="text-sm mb-2"><strong>Course:</strong> ${formData.course}</p>
+                        <p class="text-sm"><strong>Year Level:</strong> ${formData.year}</p>
+                    </div>
+                `;
+                showSuccessModal();
+                createConfetti();
+                form.reset();
+            } else {
+                alert(result.detail || Object.values(result).join('\n'));
+            }
+        } catch (error) {
+            alert('An error occurred. Please try again.');
+        }
+    });
+
+    function showSuccessModal() {
+        successModal.classList.add('show');
+    }
+
+    function closeSuccessModal() {
+        successModal.classList.remove('show');
+    }
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    function createConfetti() {
+        const confettiCount = 100;
+        const container = document.body;
+        
+        for (let i = 0; i < confettiCount; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.animationDelay = Math.random() * 3 + 's';
+            confetti.style.backgroundColor = ['#ff7f00', '#ff4b00', '#ff9500'][Math.floor(Math.random() * 3)];
+            container.appendChild(confetti);
+            
+            setTimeout(() => {
+                confetti.remove();
+            }, 3000);
+        }
+    }
+</script>
+{% endblock %}

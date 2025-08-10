@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Registry{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            margin: auto;
+            max-width: 400px;
+            width: 90%;
+            transform: translateY(-50px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #ff7f00;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        .glass-effect {
+            background: rgba(31, 41, 55, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 127, 0, 0.1);
+        }
+        
+        .input-glow:focus {
+            box-shadow: 0 0 15px rgba(255, 127, 0, 0.3);
+        }
+        
+        .gradient-border {
+            border: double 1px transparent;
+            background-image: linear-gradient(#1f2937, #1f2937), 
+                            linear-gradient(to right, #ff7f00, #ff4b00);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+        
+        .animate-gradient {
+            background: linear-gradient(270deg, #000000, #1a1a1a, #000000);
+            background-size: 600% 600%;
+            animation: gradientBG 10s ease infinite;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .bouncing-logo {
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            opacity: 0.5;
+            pointer-events: none;
+            will-change: transform;
+            transition: opacity 0.3s ease;
+        }
+
+        .bouncing-logo:hover {
+            opacity: 0.7;
+        }
+
+        .bouncing-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'theme-orange': '#ff7f00',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-black">
+    <div class="bouncing-logo">
+        <img src="{% static 'images/logo.png' %}" alt="BSIT Registry Logo">
+    </div>
+
+    {% block content %}{% endblock %}
+
+    <script>
+        class DVDLogo {
+            constructor() {
+                this.logo = document.querySelector('.bouncing-logo');
+                this.x = Math.random() * (window.innerWidth - this.logo.offsetWidth);
+                this.y = Math.random() * (window.innerHeight - this.logo.offsetHeight);
+                this.speed = 1;
+                this.dx = this.speed;
+                this.dy = this.speed;
+                this.colors = [
+                    '#ff7f00',
+                    '#ff4b00',
+                    '#ff9500',
+                    '#ff6b00',
+                    '#ff5500'
+                ];
+                this.currentColor = 0;
+                this.lastTime = 0;
+                
+                this.changeColor();
+                this.animate = this.animate.bind(this);
+                window.addEventListener('resize', () => this.handleResize());
+            }
+            
+            changeColor() {
+                this.currentColor = (this.currentColor + 1) % this.colors.length;
+                this.logo.style.filter = `hue-rotate(${Math.random() * 360}deg) brightness(1.2)`;
+            }
+            
+            handleResize() {
+                const maxX = window.innerWidth - this.logo.offsetWidth;
+                const maxY = window.innerHeight - this.logo.offsetHeight;
+                this.x = Math.min(this.x, maxX);
+                this.y = Math.min(this.y, maxY);
+            }
+            
+            animate(currentTime) {
+                if (this.lastTime === 0) {
+                    this.lastTime = currentTime;
+                    requestAnimationFrame(this.animate);
+                    return;
+                }
+
+                const deltaTime = (currentTime - this.lastTime) / 16;
+                this.lastTime = currentTime;
+
+                const maxX = window.innerWidth - this.logo.offsetWidth;
+                const maxY = window.innerHeight - this.logo.offsetHeight;
+
+                this.x += this.dx * deltaTime;
+                this.y += this.dy * deltaTime;
+
+                if (this.x >= maxX) {
+                    this.x = maxX;
+                    this.dx = -this.speed;
+                    this.changeColor();
+                } else if (this.x <= 0) {
+                    this.x = 0;
+                    this.dx = this.speed;
+                    this.changeColor();
+                }
+
+                if (this.y >= maxY) {
+                    this.y = maxY;
+                    this.dy = -this.speed;
+                    this.changeColor();
+                } else if (this.y <= 0) {
+                    this.y = 0;
+                    this.dy = this.speed;
+                    this.changeColor();
+                }
+
+                this.logo.style.transform = `translate(${this.x}px, ${this.y}px)`;
+                requestAnimationFrame(this.animate);
+            }
+
+            start() {
+                requestAnimationFrame(this.animate);
+            }
+        }
+
+        // Create and start the DVD logo animation
+        const dvdLogo = new DVDLogo();
+        dvdLogo.start();
+    </script>
+    
+    <!-- Page specific scripts -->
+    {% block scripts %}{% endblock %}
+</body>
+</html>
