@@ -1,4 +1,4 @@
-# Student Registry System
+# JPCS Registry System
 
 A web-based student registry system built with Django and modern JavaScript. This system allows for efficient management of student records, including features for adding, editing, and exporting student data.
 
